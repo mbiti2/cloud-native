@@ -1,7 +1,6 @@
-use chrono::Utc;
+use chrono::{NaiveDateTime, Utc};
 use sqlx::{Error, PgPool};
 use uuid::Uuid;
-
 use crate::models::{Task, User};
 
 pub async fn get_user_by_username(pool: &PgPool, username: &str) -> Result<Option<User>, Error> {
@@ -17,6 +16,21 @@ pub async fn get_user_by_username(pool: &PgPool, username: &str) -> Result<Optio
     .fetch_optional(pool)
     .await
 }
+
+pub async fn get_user_by_id(pool: &PgPool, user_id: Uuid) -> Result<Option<User>, Error> {
+    sqlx::query_as!(
+        User,
+        r#"
+        SELECT id, username, password_hash
+        FROM users
+        WHERE id = $1
+        "#,
+        user_id
+    )
+    .fetch_optional(pool)
+    .await
+}
+
 
 pub async fn create_user(
     pool: &PgPool,
@@ -41,7 +55,7 @@ pub async fn create_user(
 
 pub async fn create_task(pool: &PgPool, user_id: Uuid, title: &str) -> Result<Task, Error> {
     let id = Uuid::new_v4();
-    let created_at = chrono::NaiveDateTime::from_timestamp_opt(Utc::now().timestamp(), 0).unwrap();
+    let created_at = Utc::now().naive_utc();
     sqlx::query_as!(
         Task,
         r#"

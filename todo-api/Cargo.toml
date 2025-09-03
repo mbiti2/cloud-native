@@ -4,14 +4,17 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-axum = { version = "0.7", features = ["macros"] }
-tokio = { version = "1", features = ["full"] }
-sqlx = { version = "0.7", features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono"] }
-uuid = { version = "1.0", features = ["v4", "serde"] }
-chrono = { version = "0.4", features = ["serde"] }
-jsonwebtoken = "9"
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
-bcrypt = "0.15"
-tower-http = { version = "0.5", features = ["auth"] }
-axum-macros = "0.4"
+axum = "0.7.9"
+sqlx = { version = "0.8.6", features = ["runtime-tokio-rustls", "postgres", "uuid", "macros", "chrono"] }
+tokio = { version = "1.47.1", features = ["full"] }
+serde = { version = "1.0.219", features = ["derive"] }
+jsonwebtoken = "9.3.1"
+bcrypt = "0.15.1"
+dotenvy = "0.15.7"
+tower-http = { version = "0.5.2", features = ["cors"] }
+uuid = { version = "1.18.0", features = ["v4", "serde"] }
+chrono = { version = "0.4.41", features = ["serde"] }
+serde_json = "1.0.132"
+axum-macros = "0.4.2"
+thiserror = "1.0.68"
+hyper = "0.14"

@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use chrono::NaiveDateTime;
 use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use uuid::Uuid;
@@ -16,7 +16,7 @@ pub struct Task {
     pub user_id: Option<Uuid>,
     pub title: String,
     pub done: Option<bool>,
-    pub created_at: chrono::NaiveDateTime,
+    pub created_at: Option<NaiveDateTime>,
 }
 
 #[derive(Debug, Deserialize)]
